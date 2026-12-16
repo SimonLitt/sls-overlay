@@ -1,3 +1,4 @@
 .directory
 /metadata/md5-cache/
 /metadata/timestamp*
+/tmp*
