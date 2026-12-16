@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://gentoo.org">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>simon.litt@disroot.org</email>
+		<name>Simon Litt</name>
+	</maintainer>
+	<longdescription lang="en">
+		bats-support is a supporting library providing common functions to test
+		helper libraries written for <pkg>dev-util/bats</pkg>. It provides error
+		reporting, output formatting, and language tools for test helper libraries.
+	</longdescription>
+	<upstream>
+		<changelog>https://github.com</changelog>
+		<bugs-to>https://github.com</bugs-to>
+		<remote-id type="github">bats-core/bats-support</remote-id>
+	</upstream>
+</pkgmetadata>

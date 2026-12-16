@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>simon.litt@disroot.org</email>
+		<name>Simon Litt</name>
+	</maintainer>
+	<longdescription lang="en">
+		bats-file is a helper library providing common filesystem-related assertions
+		and temporary directory management helpers for <pkg>dev-util/bats</pkg>.
+		Assertions are functions that perform a test and output formatted diagnostic
+		information to standard error on failure, making them usable both inside and
+		outside of @test blocks.
+	</longdescription>
+	<upstream>
+		<changelog>https://github.com/bats-core/bats-file/releases</changelog>
+		<bugs-to>https://github.com/bats-core/bats-file/issues</bugs-to>
+		<remote-id type="github">bats-core/bats-file</remote-id>
+	</upstream>
+</pkgmetadata>
