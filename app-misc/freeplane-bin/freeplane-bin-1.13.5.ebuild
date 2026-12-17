@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit desktop xdg-utils
+inherit desktop xdg
 
 APP_NAME="freeplane"
 
@@ -34,59 +34,45 @@ src_install() {
 	sed -e "/freepath=/s:=.*:=${EPREFIX}/opt/${APP_NAME}:" \
 		-i freeplane.sh || die "sed freeplane.sh failed"
 
-	# The original script under a separate name
-	newbin freeplane.sh "${PN}.launcher"
+	# Install the original script under a separate name
+	newbin freeplane.sh "${APP_NAME}.launcher"
 
 	# Wrapper:
-	#    - Automatically selects a compatible JVM (8/11/17/21) if the user
-	#      has not set FREEPLANE_JAVA_HOME
-	#    - Adds -Djava.security.manager=allow via JAVA_TOOL_OPTIONS
-	#      (automatically read by the JVM, regardless of how it is launched)
-	cat > "${T}/${PN}" <<-'EOF' || die "writing wrapper failed"
-	#!/bin/sh
-	if [ -z "${FREEPLANE_JAVA_HOME}" ]; then
-	    for _jvm in /usr/lib/jvm/*; do
-	        [ -x "${_jvm}/bin/java" ] || continue
-	        _maj=$("${_jvm}/bin/java" -version 2>&1 \
-	            | sed -n 's/.*version "\([0-9]*\).*/\1/p' | head -n1)
-	        case "${_maj}" in
-	            8|11|17|21)
-	                export FREEPLANE_JAVA_HOME="${_jvm}"
-	                break
-	                ;;
-	        esac
-	    done
-	fi
+	# - Automatically selects a compatible JVM (11/17/21) if FREEPLANE_JAVA_HOME is unset
+	# - Adds -Djava.security.manager=allow via JAVA_TOOL_OPTIONS
+	cat > "${T}/${APP_NAME}" <<-EOF || die "writing wrapper failed"
+		#!/bin/sh
+		if [ -z "\${FREEPLANE_JAVA_HOME}" ]; then
+			for _jvm in "${EPREFIX}"/usr/lib/jvm/*; do
+				[ -x "\${_jvm}/bin/java" ] || continue
+				_maj=\$("\${_jvm}/bin/java" -version 2>&1 | sed -n 's/.*version "\\([0-9]*\\).*/\\1/p' | head -n1)
+				case "\${_maj}" in
+					11|17|21)
+						export FREEPLANE_JAVA_HOME="\${_jvm}"
+						break
+						;;
+				esac
+			done
+		fi
 
-	case ":${JAVA_TOOL_OPTIONS}:" in
-	    *java.security.manager=allow*) ;;
-	    *) export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-Djava.security.manager=allow" ;;
-	esac
+		case ":\${JAVA_TOOL_OPTIONS}:" in
+			*java.security.manager=allow*) ;;
+			*) export JAVA_TOOL_OPTIONS="\${JAVA_TOOL_OPTIONS:+\$JAVA_TOOL_OPTIONS }-Djava.security.manager=allow" ;;
+		esac
 
-	exec /usr/bin/@@LAUNCHER@@ "$@"
+		exec "${EPREFIX}/usr/bin/${APP_NAME}.launcher" "\$@"
 	EOF
-	sed -i "s|@@LAUNCHER@@|${PN}.launcher|g" "${T}/${PN}" \
-		|| die "sed wrapper failed"
-	newbin "${T}/${PN}" "${PN}"
+
+	dobin "${T}/${APP_NAME}"
 
 	# Icon and .desktop file
 	newicon freeplane.png "${APP_NAME}.png"
-	make_desktop_entry "${PN}" "Freeplane" "${APP_NAME}" \
+	make_desktop_entry "${APP_NAME}" "Freeplane" "${APP_NAME}" \
 		"Office;" "MimeType=application/x-freemind;"
 
 	# Application files in /opt
 	insinto "/opt/${APP_NAME}"
 	doins framework.jar freeplanelauncher.jar \
-		freeplane.policy props.xargs init.xargs *.l4j.ini
+		freeplane.policy props.xargs init.xargs
 	doins -r core doc plugins resources
-}
-
-pkg_postinst() {
-	xdg_desktop_database_update
-	xdg_icon_cache_update
-}
-
-pkg_postrm() {
-	xdg_desktop_database_update
-	xdg_icon_cache_update
 }
