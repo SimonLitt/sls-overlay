@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>simon.litt@disroot.org</email>
+		<name>Simon Litt</name>
+	</maintainer>
+	<longdescription lang="en">
+		OrcaSlicer is a G-code generator for 3D printers based on PrusaSlicer.
+		It supports Bambu Lab, Prusa, Voron, Creality and other printers.
+		This is a binary package using the official AppImage release.
+	</longdescription>
+	<upstream>
+		<changelog>https://github.com/OrcaSlicer/OrcaSlicer/releases</changelog>
+		<bugs-to>https://github.com/OrcaSlicer/OrcaSlicer/issues</bugs-to>
+		<remote-id type="github">OrcaSlicer/OrcaSlicer</remote-id>
+	</upstream>
+</pkgmetadata>
