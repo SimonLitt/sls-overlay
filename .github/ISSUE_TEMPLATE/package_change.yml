@@ -1,0 +1,51 @@
+name: Package Update / Variant / Move
+description: Request a version bump, category rename, or a -bin/source variant for an existing package
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: Request Type
+      description: Select the type of change for an existing package
+      options:
+        - Version Bump
+        - Add -bin or source variant
+        - Category Rename / Move
+    validations:
+      required: true
+
+  - type: input
+    id: package
+    attributes:
+      label: Existing Package (Category/Package)
+      description: Specify the current package atom in this repository
+      placeholder: e.g., app-misc/my-tool or app-misc/my-tool-bin
+    validations:
+      required: true
+
+  - type: input
+    id: target-details
+    attributes:
+      label: Target Version / New Category / Variant
+      description: Specify the new version, proposed Gentoo category, or variant name
+      placeholder: e.g., 1.2.4, dev-util/my-tool, or app-misc/my-tool-bin
+    validations:
+      required: true
+
+  - type: input
+    id: upstream-url
+    attributes:
+      label: Upstream Release or Binary URL
+      description: Link to the new release, prebuilt binaries, or Gentoo category reference
+      placeholder: https://github.com
+    validations:
+      required: false
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale & Additional Notes
+      description: Explain why the category move or -bin/source variant is needed, or note any breaking changes
+    validations:
+      required: true

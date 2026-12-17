@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report an issue with an ebuild, dependencies, or package installation
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package and Version (Category/Package-Version)
+      description: Specify the full package atom from this repository
+      placeholder: e.g., app-misc/my-tool-1.2.3
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem Description
+      description: Provide a clear and detailed description of what went wrong
+    validations:
+      required: true
+
+  - type: textarea
+    id: emerge-info
+    attributes:
+      label: Output of emerge --info
+      description: Paste the output of `emerge --info =category/package-version`
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: build-log
+    attributes:
+      label: Relevant build.log Snippet
+      description: Attach the section of the build log showing the compilation or installation failure
+      render: shell
+    validations:
+      required: false
