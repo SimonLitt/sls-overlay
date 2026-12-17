@@ -9,11 +9,12 @@ This repository focuses on:
 
 ## Available Packages
 
-| Category / Package | Version | Description |
-| :--- | :--- | :--- |
-| `dev-util/bats-file` | `0.4.0` | Common filesystem assertions and temporary directory helpers for Bats |
-| `dev-util/bats-support` | `0.3.0` | Supporting library for Bats test helpers |
-| `app-misc/freeplane-bin` | `1.13.5` | Java application for Mind Mapping, Knowledge and Project Management |
+| Category / Package | Description |
+| :--- | :--- |
+| [`app-misc/freeplane-bin`](app-misc/freeplane-bin/) | Java application for Mind Mapping, Knowledge and Project Management |
+| [`dev-util/bats-file`](dev-util/bats-file/) | Common filesystem assertions for Bats |
+| [`dev-util/bats-support`](dev-util/bats-support/) | Supporting library for Bats test helpers |
+| [`media-gfx/orcaslicer-bin`](media-gfx/orcaslicer-bin/) | G-code generator for 3D printers (Bambu, Prusa, Voron, Creality) |
 
 ## Installation
 
