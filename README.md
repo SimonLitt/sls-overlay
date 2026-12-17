@@ -1,6 +1,6 @@
 # sls-overlay
 
-Simon Litt's personal Gentoo overlay (ebuild repository).
+Gentoo ebuild repository maintained by Simon Litt.
 
 ## Available Packages
 
@@ -28,7 +28,7 @@ Create `/etc/portage/repos.conf/sls-overlay.conf`:
 [sls-overlay]
 location = /var/db/repos/sls-overlay
 sync-type = git
-sync-uri = https://github.com/SimonLitt/sls-overlay
+sync-uri = https://github.com/SimonLitt/sls-overlay.git
 priority = 50
 auto-sync = yes
 ```
@@ -38,6 +38,9 @@ Then sync the repository:
 ```bash
 emaint sync -r sls-overlay
 ```
+## Maintenance Policy
+
+Packages in this repository are maintained on a best-effort basis for personal use and may be updated or removed without notice if they are no longer needed or become superseded by the main Gentoo repository.
 
 ## License
 

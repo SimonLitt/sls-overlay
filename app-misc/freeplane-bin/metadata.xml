@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://gentoo.org">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>simon.litt@disroot.org</email>
+		<name>Simon Litt</name>
+	</maintainer>
+	<longdescription lang="en">
+		Freeplane is a free and open source software application that supports
+		thinking, sharing information and getting things done at work, in school
+		and at home. The software can be used for mind mapping and analyzing the
+		information contained in mind maps.
+	</longdescription>
+	<upstream>
+		<changelog>https://github.com/freeplane/freeplane/releases</changelog>
+		<bugs-to>https://github.com/freeplane/freeplane/issues</bugs-to>
+		<remote-id type="github">freeplane/freeplane</remote-id>
+		<remote-id type="sourceforge">freeplane</remote-id>
+	</upstream>
+</pkgmetadata>
