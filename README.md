@@ -8,6 +8,7 @@ Gentoo ebuild repository maintained by Simon Litt.
 | :--- | :--- | :--- |
 | `dev-util/bats-file` | `0.4.0` | Common filesystem assertions and temporary directory helpers for Bats |
 | `dev-util/bats-support` | `0.3.0` | Supporting library for Bats test helpers |
+| `app-misc/freeplane-bin` | `1.13.5` | Java application for Mind Mapping, Knowledge and Project Management |
 
 ## Installation
 
