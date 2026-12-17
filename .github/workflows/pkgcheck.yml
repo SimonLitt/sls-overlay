@@ -1,0 +1,33 @@
+name: pkgcheck
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*/*/**'
+      - 'metadata/**'
+      - 'profiles/**'
+      - '.github/workflows/pkgcheck.yml'
+  pull_request:
+    paths:
+      - '*/*/**'
+      - 'metadata/**'
+      - 'profiles/**'
+
+permissions:
+  contents: read
+
+jobs:
+  pkgcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run pkgcheck
+        uses: pkgcore/pkgcheck-action@v1
+        with:
+          args: --exit warning,style,error
