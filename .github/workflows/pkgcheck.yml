@@ -10,10 +10,6 @@ on:
       - 'profiles/**'
       - '.github/workflows/pkgcheck.yml'
   pull_request:
-    paths:
-      - '*/*/**'
-      - 'metadata/**'
-      - 'profiles/**'
 
 permissions:
   contents: read
