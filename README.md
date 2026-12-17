@@ -1,6 +1,11 @@
 # sls-overlay
 
-Gentoo ebuild repository maintained by Simon Litt. It provides packages missing from the main Gentoo tree and may also temporarily host hotfixes until issues are resolved upstream or in the official repository.
+Gentoo ebuild repository maintained by Simon Litt. 
+
+This repository focuses on:
+* **Missing packages:** Software not yet available in the main Gentoo tree or other public overlays (along with their direct dependencies to keep the repository self-contained).
+* **Hotfixes:** Temporary fixes for broken packages until issues are resolved upstream or in the official Gentoo repository.
+* **Customizations & Version bumps:** Significantly reworked ebuilds or newer versions not yet available elsewhere.
 
 ## Available Packages
 
