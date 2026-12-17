@@ -11,8 +11,8 @@
 		reporting, output formatting, and language tools for test helper libraries.
 	</longdescription>
 	<upstream>
-		<changelog>https://github.com</changelog>
-		<bugs-to>https://github.com</bugs-to>
+		<changelog>https://github.com/bats-core/bats-support/releases</changelog>
+		<bugs-to>https://github.com/bats-core/bats-support/issues</bugs-to>
 		<remote-id type="github">bats-core/bats-support</remote-id>
 	</upstream>
 </pkgmetadata>
