@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   update-readme:
@@ -19,22 +18,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.REPO_PAT }}
 
       - name: Run README update script
         run: bash .github/scripts/update-readme.sh
 
-      - name: Create Pull Request
-        id: cpr
-        uses: peter-evans/create-pull-request@v7
-        with:
-          commit-message: "docs: update available packages in README.md"
-          title: "docs: update available packages in README.md"
-          body: "Automated update of the available packages table in `README.md`."
-          branch: docs/update-readme
-          delete-branch: true
-
-      - name: Enable auto-merge for this PR
-        if: steps.cpr.outputs.pull-request-number != ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr merge --auto --squash "${{ steps.cpr.outputs.pull-request-number }}"
+      - name: Commit and push README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add README.md
+          git diff --staged --quiet || (git commit -m "docs: update available packages in README.md" && git push)
