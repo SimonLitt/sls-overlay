@@ -26,12 +26,13 @@ while IFS= read -r pkg_dir; do
 	# Find the highest local version based on .ebuild filenames
 	local_ver="$(find "${pkg_dir}" -maxdepth 1 -name '*.ebuild' -printf '%f\n' \
 		| sed -E 's/^.*-([0-9][0-9a-zA-Z._-]*)\.ebuild$/\1/; s/-r[0-9]+$//' \
+
 		| sort -V | tail -n1)"
 	[[ -n "${local_ver}" ]] || continue
 
+	# Fetch and validate latest upstream version
+	upstream_ver="$(get_latest_upstream "${upstream_repo}")"
 	[[ "${upstream_ver}" =~ ^[0-9][0-9a-zA-Z._-]*$ ]] || continue
-
-	[[ -n "${upstream_ver}" && "${upstream_ver}" != "null" ]] || continue
 
 	# Check that upstream_ver is strictly newer than local_ver
 	if [[ "${upstream_ver}" != "${local_ver}" ]] && \
