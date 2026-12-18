@@ -1,0 +1,121 @@
+name: Build and Publish Vendor Tarballs
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - '*/*/*.ebuild'
+  workflow_dispatch:
+    inputs:
+      atom:
+        description: 'Package atom (e.g., sci-ml/llama-swap)'
+        required: true
+        type: string
+      version:
+        description: 'Package version (e.g., 284)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '>=1.24.0'
+          cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '>=20.19.0'
+
+      - name: Determine target packages
+        id: targets
+        run: |
+          targets=()
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            targets+=("${{ github.event.inputs.atom }}:${{ github.event.inputs.version }}")
+          else
+            # Detect added or modified .ebuild files in the last commit
+            while IFS= read -r file; do
+              [[ -f "${file}" ]] || continue
+              # Skip packages that reference neither vendor asset
+              if ! grep -qE -- '-(vendor|node_modules)\.tar\.xz' "${file}"; then
+                continue
+              fi
+
+              cat_pkg="$(dirname "${file}")"
+              pn="$(basename "${cat_pkg}")"
+              filename="$(basename "${file}" .ebuild)"
+              pv="${filename#${pn}-}"
+
+              targets+=("${cat_pkg}:${pv}")
+            done < <(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*/*/*.ebuild')
+          fi
+
+          printf 'list=%s\n' "${targets[*]}" >> "${GITHUB_OUTPUT}"
+
+      - name: Build and publish vendor tarballs
+        if: steps.targets.outputs.list != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out
+          for item in ${{ steps.targets.outputs.list }}; do
+            atom="${item%%:*}"
+            pv="${item##*:}"
+            pn="${atom##*/}"
+            tag="${pn}-${pv}"
+
+            echo "=== Processing ${atom} (${pv}) ==="
+
+            # Skip if release already exists during automatic push
+            if [[ "${{ github.event_name }}" != "workflow_dispatch" ]] \
+               && gh release view "${tag}" >/dev/null 2>&1; then
+              echo "Release '${tag}' already exists, skipping."
+              continue
+            fi
+
+            # Vendor Go modules
+            if grep -q -- '-vendor\.tar\.xz' "${REPO_ROOT:-.}/${atom}/${pn}-${pv}.ebuild" 2>/dev/null || true; then
+              ./.github/scripts/vendor-go.sh "${atom}" "${pv}" out || true
+            fi
+
+            # Vendor Node.js modules
+            if grep -q -- '-node_modules\.tar\.xz' "${atom}/${pn}-${pv}.ebuild" 2>/dev/null || true; then
+              ./.github/scripts/vendor-node.sh "${atom}" "${pv}" out || true
+            fi
+
+            # Collect produced assets
+            assets=()
+            for f in "out/${tag}-vendor.tar.xz" "out/${tag}-node_modules.tar.xz"; do
+              [[ -f "${f}" ]] && assets+=("${f}")
+            done
+
+            if [[ ${#assets[@]} -eq 0 ]]; then
+              echo "No assets produced for ${tag}, skipping release."
+              continue
+            fi
+
+            if gh release view "${tag}" >/dev/null 2>&1; then
+              echo "Uploading assets to existing release '${tag}'..."
+              gh release upload "${tag}" "${assets[@]}" --clobber
+            else
+              echo "Creating release '${tag}' and uploading assets..."
+              gh release create "${tag}" "${assets[@]}" \
+                --title "${tag}" \
+                --notes "Vendored dependencies for \`${atom}-${pv}\`."
+            fi
+          done
