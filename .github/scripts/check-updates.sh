@@ -6,19 +6,12 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 GH_REPO="${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is not set}"
 
 get_latest_upstream() {
-	local upstream_repo="$1"
-	local tag=""
-
-	# First, try /releases/latest (ignores pre-release and nightly)
-	tag="$(gh api "repos/${upstream_repo}/releases/latest" --jq '.tag_name' 2>/dev/null || true)"
-
-	# If no releases exist (tags are used instead, e.g. in bats-*), take the first tag
-	if [[ -z "${tag}" || "${tag}" == "null" ]]; then
-		tag="$(gh api "repos/${upstream_repo}/tags" --jq '.[0].name' 2>/dev/null || true)"
-	fi
-
-	# Strip version prefixes (v2.5.4 -> 2.5.4, release-1.13.5 -> 1.13.5)
-	echo "${tag}" | sed -E 's/^(v|release[-_]?)//i'
+    local repo="$1" res=""
+    if res="$(gh api "repos/${repo}/releases/latest" --jq '.tag_name' 2>/dev/null)" && [[ -n "${res}" && "${res}" != "null" ]]; then
+        printf '%s\n' "${res}" | sed -E 's/^(v|release[-_]?)//i'
+    elif res="$(gh api "repos/${repo}/tags" --jq '.[0].name' 2>/dev/null)" && [[ -n "${res}" && "${res}" != "null" ]]; then
+        printf '%s\n' "${res}" | sed -E 's/^(v|release[-_]?)//i'
+    fi
 }
 
 while IFS= read -r pkg_dir; do
@@ -36,7 +29,8 @@ while IFS= read -r pkg_dir; do
 		| sort -V | tail -n1)"
 	[[ -n "${local_ver}" ]] || continue
 
-	upstream_ver="$(get_latest_upstream "${upstream_repo}")"
+	[[ "${upstream_ver}" =~ ^[0-9][0-9a-zA-Z._-]*$ ]] || continue
+
 	[[ -n "${upstream_ver}" && "${upstream_ver}" != "null" ]] || continue
 
 	# Check that upstream_ver is strictly newer than local_ver
