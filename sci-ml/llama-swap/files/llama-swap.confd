@@ -1,0 +1,22 @@
+# /etc/conf.d/llama-swap
+# Configuration for the llama-swap service (used by OpenRC and systemd).
+
+# User and group the daemon runs as (created by acct-user/acct-group).
+LLAMA_SWAP_USER="llama-swap"
+LLAMA_SWAP_GROUP="llama-swap"
+
+# Path to the llama-swap YAML configuration file.
+LLAMA_SWAP_CONFIG="/etc/llama-swap/llama-swap.yaml"
+
+# Listener address. Use 127.0.0.1:PORT for localhost-only (default),
+# or :PORT for all interfaces (only if you also configure auth/TLS).
+LLAMA_SWAP_LISTEN="127.0.0.1:8080"
+
+# Log file (used by OpenRC; systemd logs directly to journald).
+LLAMA_SWAP_LOG="/var/log/llama-swap/llama-swap.log"
+
+# Extra CLI args appended to the command line. Examples:
+#   --watch-config           # auto-reload on config edits
+#   --config-dir /path       # merge extra config files from a directory
+# Note: log level is set via logLevel inside the YAML config.
+LLAMA_SWAP_EXTRA_OPTS=""

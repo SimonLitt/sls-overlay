@@ -1,0 +1,59 @@
+#!/sbin/openrc-run
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+description="LLM model swapping proxy for llama.cpp / vllm / etc."
+
+: "${LLAMA_SWAP_USER:=llama-swap}"
+: "${LLAMA_SWAP_GROUP:=llama-swap}"
+: "${LLAMA_SWAP_CONFIG:=/etc/llama-swap/llama-swap.yaml}"
+: "${LLAMA_SWAP_LISTEN:=127.0.0.1:8080}"
+: "${LLAMA_SWAP_LOG:=/var/log/llama-swap/llama-swap.log}"
+: "${LLAMA_SWAP_EXTRA_OPTS:=}"
+
+supervisor="supervise-daemon"
+command="/usr/bin/llama-swap"
+command_args="--config ${LLAMA_SWAP_CONFIG} --listen ${LLAMA_SWAP_LISTEN} ${LLAMA_SWAP_EXTRA_OPTS}"
+command_user="${LLAMA_SWAP_USER}:${LLAMA_SWAP_GROUP}"
+output_log="${LLAMA_SWAP_LOG}"
+error_log="${LLAMA_SWAP_LOG}"
+respawn_delay=5
+respawn_max=0
+
+depend() {
+	need net
+}
+
+start_pre() {
+	if ! getent passwd "${LLAMA_SWAP_USER}" > /dev/null; then
+		eerror "User '${LLAMA_SWAP_USER}' not found on this system."
+		return 1
+	fi
+
+	if ! getent group "${LLAMA_SWAP_GROUP}" > /dev/null; then
+		eerror "Group '${LLAMA_SWAP_GROUP}' not found on this system."
+		return 1
+	fi
+
+	if [ ! -f "${LLAMA_SWAP_CONFIG}" ]; then
+		eerror "Configuration file '${LLAMA_SWAP_CONFIG}' does not exist."
+		eerror "Copy /usr/share/llama-swap/config.example.yaml to ${LLAMA_SWAP_CONFIG}"
+		eerror "and adjust it before starting the service."
+		return 1
+	fi
+
+	# Verify that the target user can actually read the config file
+	if ! su -s /bin/sh "${LLAMA_SWAP_USER}" -c "test -r '${LLAMA_SWAP_CONFIG}'"; then
+		eerror "User '${LLAMA_SWAP_USER}' cannot read '${LLAMA_SWAP_CONFIG}'."
+		eerror "Check permissions (e.g. chown root:${LLAMA_SWAP_GROUP} && chmod 0640)."
+		return 1
+	fi
+
+	# Ensure log directory and file exist with proper ownership
+	local log_dir
+	log_dir="$(dirname "${LLAMA_SWAP_LOG}")"
+	if [ "${log_dir}" != "/var/log" ]; then
+		checkpath -d -o "${LLAMA_SWAP_USER}:${LLAMA_SWAP_GROUP}" -m 0750 "${log_dir}" || return 1
+	fi
+	checkpath -f -o "${LLAMA_SWAP_USER}:${LLAMA_SWAP_GROUP}" -m 0640 "${LLAMA_SWAP_LOG}" || return 1
+}

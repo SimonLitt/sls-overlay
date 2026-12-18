@@ -1,0 +1,36 @@
+[Unit]
+Description=LLM model swapping proxy for llama.cpp / vllm / etc.
+Documentation=https://github.com/mostlygeek/llama-swap
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=llama-swap
+Group=llama-swap
+WorkingDirectory=/var/lib/llama-swap
+
+# Defaults (overridden by /etc/conf.d/llama-swap if set)
+Environment="LLAMA_SWAP_CONFIG=/etc/llama-swap/llama-swap.yaml"
+Environment="LLAMA_SWAP_LISTEN=127.0.0.1:8080"
+Environment="LLAMA_SWAP_EXTRA_OPTS="
+EnvironmentFile=-/etc/conf.d/llama-swap
+
+ExecStart=/usr/bin/llama-swap --config ${LLAMA_SWAP_CONFIG} --listen ${LLAMA_SWAP_LISTEN} $LLAMA_SWAP_EXTRA_OPTS
+Restart=always
+RestartSec=5s
+
+# Security hardening (GPU devices /dev/dri and /dev/kfd remain accessible)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/llama-swap
+ReadWritePaths=/var/lib/llama-swap
+LockPersonality=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target
