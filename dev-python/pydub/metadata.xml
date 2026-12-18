@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>simon.litt@disroot.org</email>
+		<name>Simon Litt</name>
+	</maintainer>
+	<stabilize-allarches/>
+	<upstream>
+		<remote-id type="pypi">pydub</remote-id>
+		<remote-id type="github">jiaaro/pydub</remote-id>
+		<changelog>https://github.com/jiaaro/pydub/releases</changelog>
+		<bugs-to>https://github.com/jiaaro/pydub/issues</bugs-to>
+	</upstream>
+</pkgmetadata>

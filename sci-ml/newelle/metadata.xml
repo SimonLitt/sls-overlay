@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>simon.litt@disroot.org</email>
+		<name>Simon Litt</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">qwersyk/Newelle</remote-id>
+		<bugs-to>https://github.com/qwersyk/Newelle/issues</bugs-to>
+		<changelog>https://github.com/jqwersyk/Newelle/releases</changelog>
+		<doc>https://jan.ai/docs</doc>
+	</upstream>
+</pkgmetadata>
