@@ -11,6 +11,8 @@ This repository focuses on:
 
 | Category / Package | Description |
 | :--- | :--- |
+| [`acct-group/llama-swap`](acct-group/llama-swap/) | No description |
+| [`acct-user/llama-swap`](acct-user/llama-swap/) | User for llama-swap service |
 | [`app-misc/freeplane-bin`](app-misc/freeplane-bin/) | Java application for Mind Mapping, Knowledge and Project Management |
 | [`dev-python/pydub`](dev-python/pydub/) | Manipulate audio with a simple and easy high level interface |
 | [`dev-util/bats-file`](dev-util/bats-file/) | Common filesystem assertions for Bats |
@@ -18,6 +20,7 @@ This repository focuses on:
 | [`media-gfx/orcaslicer-bin`](media-gfx/orcaslicer-bin/) | G-code generator for 3D printers (Bambu, Prusa, Voron, Creality) |
 | [`media-sound/mp3splt-gtk`](media-sound/mp3splt-gtk/) | GTK+ based utility to split mp3/ogg without decoding [local C23 hotfix] |
 | [`sci-ml/jan-bin`](sci-ml/jan-bin/) | Open-source offline alternative to ChatGPT running local LLMs |
+| [`sci-ml/llama-swap`](sci-ml/llama-swap/) | Reliable LLM model swapping proxy for llama.cpp / vllm / etc. |
 | [`sci-ml/newelle`](sci-ml/newelle/) | Ultimate Virtual Assistant for Linux built with GTK4 and Libadwaita |
 
 ## Installation
