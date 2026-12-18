@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>simon.litt@disroot.org</email>
+		<name>Simon Litt</name>
+	</maintainer>
+	<use>
+		<flag name="cuda">Install bundled NVIDIA CUDA backend libraries for local LLM inference</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">janhq/jan</remote-id>
+		<bugs-to>https://github.com/janhq/jan/issues</bugs-to>
+		<changelog>https://github.com/janhq/jan/releases</changelog>
+		<doc>https://jan.ai/docs</doc>
+	</upstream>
+</pkgmetadata>
