@@ -26,7 +26,6 @@ while IFS= read -r pkg_dir; do
 	# Find the highest local version based on .ebuild filenames
 	local_ver="$(find "${pkg_dir}" -maxdepth 1 -name '*.ebuild' -printf '%f\n' \
 		| sed -E 's/^.*-([0-9][0-9a-zA-Z._-]*)\.ebuild$/\1/; s/-r[0-9]+$//' \
-
 		| sort -V | tail -n1)"
 	[[ -n "${local_ver}" ]] || continue
 
