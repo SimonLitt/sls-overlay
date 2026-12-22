@@ -19,6 +19,7 @@ This repository focuses on:
 | [`dev-util/bats-support`](dev-util/bats-support/) | Supporting library for Bats test helpers |
 | [`media-gfx/orcaslicer-bin`](media-gfx/orcaslicer-bin/) | G-code generator for 3D printers (Bambu, Prusa, Voron, Creality) |
 | [`media-sound/mp3splt-gtk`](media-sound/mp3splt-gtk/) | GTK+ based utility to split mp3/ogg without decoding [local C23 hotfix] |
+| [`net-dns/dnsmasq`](net-dns/dnsmasq/) | Small forwarding DNS server |
 | [`sci-ml/jan-bin`](sci-ml/jan-bin/) | Open-source offline alternative to ChatGPT running local LLMs |
 | [`sci-ml/llama-swap`](sci-ml/llama-swap/) | Reliable LLM model swapping proxy for llama.cpp / vllm / etc. |
 | [`sci-ml/newelle`](sci-ml/newelle/) | Ultimate Virtual Assistant for Linux built with GTK4 and Libadwaita |
