@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://gentoo.org">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>simon.litt@disroot.org</email>
+		<name>Simon Litt</name>
+	</maintainer>
+	<longdescription lang="en">
+		Kate AI is a KTextEditor plugin for Qt6/KF6 that turns Kate into an
+		agentic coding environment. It provides an integrated chat panel,
+		in-place buffer editing with diff previews, a project dependency graph,
+		LSP and debugger bridges, MCP server support, workspace checkpoints,
+		and OS-level command sandboxing via bubblewrap. Supports cloud APIs
+		as well as local OpenAI-compatible backends (Ollama, llama.cpp, vLLM)
+		and ACP stdio agents.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">ObiWindu/KateAI</remote-id>
+		<bugs-to>https://github.com/ObiWindu/KateAI/issues</bugs-to>
+		<doc>https://github.com/ObiWindu/KateAI/releases</doc>
+	</upstream>
+</pkgmetadata>
