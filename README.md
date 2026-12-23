@@ -17,6 +17,7 @@ This repository focuses on:
 | [`dev-python/pydub`](dev-python/pydub/) | Manipulate audio with a simple and easy high level interface |
 | [`dev-util/bats-file`](dev-util/bats-file/) | Common filesystem assertions for Bats |
 | [`dev-util/bats-support`](dev-util/bats-support/) | Supporting library for Bats test helpers |
+| [`kde-apps/kate-ai`](kde-apps/kate-ai/) | AI code assist and agent plugin for Kate editor |
 | [`media-gfx/orcaslicer-bin`](media-gfx/orcaslicer-bin/) | G-code generator for 3D printers (Bambu, Prusa, Voron, Creality) |
 | [`media-sound/mp3splt-gtk`](media-sound/mp3splt-gtk/) | GTK+ based utility to split mp3/ogg without decoding [local C23 hotfix] |
 | [`net-dns/dnsmasq`](net-dns/dnsmasq/) | Small forwarding DNS server |
