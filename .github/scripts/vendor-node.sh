@@ -120,19 +120,17 @@ export NPM_CONFIG_FUND=false
 npm ci --no-audit --no-fund
 
 # Newer npm blocks postinstall scripts by default (allowScripts).
-# esbuild's install.js is required for the platform binary to work.
-echo ">>> Rebuilding esbuild to run its postinstall..."
-npm rebuild esbuild || true
+echo ">>> Rebuilding native Node.js modules..."
+npm rebuild || true
 
 if [[ ! -d "node_modules" ]]; then
 	echo "Error: node_modules/ was not created" >&2
 	exit 1
 fi
 
-echo ">>> Verifying esbuild binary is usable..."
-if ! ./node_modules/.bin/esbuild --version >/dev/null 2>&1; then
-	echo "Error: esbuild binary is not runnable; postinstall scripts were likely blocked" >&2
-	echo "Hint: try 'npm rebuild esbuild' or approve esbuild in npm install-scripts" >&2
+echo ">>> Verifying Vite binary is usable..."
+if ! ./node_modules/.bin/vite --version >/dev/null 2>&1; then
+	echo "Error: vite binary is not runnable; postinstall scripts or native bindings failed" >&2
 	exit 1
 fi
 

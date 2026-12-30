@@ -28,13 +28,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: '>=1.24.0'
-          cache: true
+          go-version: '>=1.27.3'
+          cache: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -62,7 +62,7 @@ jobs:
               pv="${filename#${pn}-}"
 
               targets+=("${cat_pkg}:${pv}")
-            done < <(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*/*/*.ebuild')
+            done < <(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- '*/*/*.ebuild')
           fi
 
           printf 'list=%s\n' "${targets[*]}" >> "${GITHUB_OUTPUT}"
@@ -89,13 +89,13 @@ jobs:
             fi
 
             # Vendor Go modules
-            if grep -q -- '-vendor\.tar\.xz' "${REPO_ROOT:-.}/${atom}/${pn}-${pv}.ebuild" 2>/dev/null || true; then
-              ./.github/scripts/vendor-go.sh "${atom}" "${pv}" out || true
+            if grep -q -- '-vendor\.tar\.xz' "${atom}/${pn}-${pv}.ebuild"; then
+              ./.github/scripts/vendor-go.sh "${atom}" "${pv}" out
             fi
 
             # Vendor Node.js modules
-            if grep -q -- '-node_modules\.tar\.xz' "${atom}/${pn}-${pv}.ebuild" 2>/dev/null || true; then
-              ./.github/scripts/vendor-node.sh "${atom}" "${pv}" out || true
+            if grep -q -- '-node_modules\.tar\.xz' "${atom}/${pn}-${pv}.ebuild"; then
+              ./.github/scripts/vendor-node.sh "${atom}" "${pv}" out
             fi
 
             # Collect produced assets
