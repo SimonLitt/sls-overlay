@@ -23,7 +23,13 @@ generate_table() {
 
 		# Extract the DESCRIPTION="..." value without executing the ebuild code
 		desc="$(sed -nE 's/^DESCRIPTION="([^"]*)".*/\1/p' "${latest_ebuild}" | head -n1)"
-		[[ -n "${desc}" ]] || desc="No description"
+		if [[ -z "${desc}" ]]; then
+			case "${category}" in
+				acct-group) desc="System group: ${pkg}" ;;
+				acct-user)  desc="System user: ${pkg}" ;;
+				*)          desc="No description" ;;
+			esac
+		fi
 
 		printf '| [`%s/%s`](%s/%s/) | %s |\n' "${category}" "${pkg}" "${category}" "${pkg}" "${desc}"
 	done < <(find "${REPO_ROOT}" -mindepth 2 -maxdepth 2 -type d ! -path '*/.*' ! -path "${REPO_ROOT}/metadata/*" ! -path "${REPO_ROOT}/profiles/*" | LC_ALL=C sort)
