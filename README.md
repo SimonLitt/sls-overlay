@@ -11,7 +11,7 @@ This repository focuses on:
 
 | Category / Package | Description |
 | :--- | :--- |
-| [`acct-group/llama-swap`](acct-group/llama-swap/) | No description |
+| [`acct-group/llama-swap`](acct-group/llama-swap/) | System group: llama-swap |
 | [`acct-user/llama-swap`](acct-user/llama-swap/) | User for llama-swap service |
 | [`app-misc/freeplane-bin`](app-misc/freeplane-bin/) | Java application for Mind Mapping, Knowledge and Project Management |
 | [`dev-python/pydub`](dev-python/pydub/) | Manipulate audio with a simple and easy high level interface |
