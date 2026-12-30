@@ -29,7 +29,14 @@ This repository focuses on:
 
 ### Using `eselect-repository` (Recommended)
 
-Add the repository directly via Git URL:
+Enable the repository from the official Gentoo repositories list:
+
+```bash
+eselect repository enable sls-overlay
+emaint sync -r sls-overlay
+```
+
+Alternatively, add it directly via Git URL (useful if your local `eselect-repository` cache hasn't updated yet):
 
 ```bash
 eselect repository add sls-overlay git https://github.com/SimonLitt/sls-overlay.git
