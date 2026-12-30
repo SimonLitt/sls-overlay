@@ -34,10 +34,6 @@ BDEPEND="
 	)
 "
 
-# The file is pre-stripped, as expected.
-# Suppressing a QA warning about a pre-stripped binary
-QA_PRESTRIPPED="usr/bin/llama-swap"
-
 src_unpack() {
 	unpack "${P}.tar.gz"
 
@@ -91,8 +87,9 @@ src_compile() {
 	ego build \
 		-trimpath \
 		-tags "${tags_str}" \
-		-ldflags="-s -w -X main.version=${PV} -X main.commit=v${PV}" \
+		-ldflags="-X main.version=${PV} -X main.commit=v${PV}" \
 		-o "${PN}" . || die
+
 }
 
 src_install() {
